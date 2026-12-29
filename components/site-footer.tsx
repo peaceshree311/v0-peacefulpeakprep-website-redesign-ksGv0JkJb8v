@@ -1,11 +1,11 @@
 import { Wordmark } from '@/components/logo'
 
 const explore = [
-  { href: '#method', label: 'The CARES Method' },
-  { href: '#pillars', label: 'The Four Pillars' },
-  { href: '#story', label: 'Our Story' },
-  { href: '#ecosystem', label: 'The Ecosystem' },
-  { href: '#fund', label: 'The pRyce-less Fund' },
+  { href: '/#method', label: 'The CARES Method' },
+  { href: '/#pillars', label: 'The Four Pillars' },
+  { href: '/#story', label: 'Our Story' },
+  { href: '/#ecosystem', label: 'The Ecosystem' },
+  { href: '/#fund', label: 'The pRyce-less Fund' },
 ]
 
 const programs = [
@@ -20,7 +20,7 @@ const programs = [
 
 export function SiteFooter() {
   return (
-    <footer className="bg-ink-deep text-paper">
+    <footer className="bg-ink-deep text-paper print:hidden">
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 lg:px-10">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">

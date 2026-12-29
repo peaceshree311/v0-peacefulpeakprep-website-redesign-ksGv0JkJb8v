@@ -139,6 +139,16 @@
   animation: cue 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

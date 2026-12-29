@@ -6,15 +6,17 @@ import { Wordmark } from '@/components/logo'
 import { cn } from '@/lib/utils'
 
 const links = [
-  { href: '#method', label: 'Method' },
-  { href: '#pillars', label: 'Pillars' },
-  { href: '#story', label: 'Story' },
-  { href: '#ecosystem', label: 'Ecosystem' },
-  { href: '#fund', label: 'Fund' },
+  { href: '/#method', label: 'Method' },
+  { href: '/score', label: 'Readiness Score' },
+  { href: '/plan', label: 'Navigator’s File' },
+  { href: '/base-camp', label: 'Base Camp' },
+  { href: '/guides', label: 'Guides' },
+  { href: '/host', label: 'Host' },
 ]
 
-export function SiteHeader() {
-  const [scrolled, setScrolled] = useState(false)
+export function SiteHeader({ solid = false }: { solid?: boolean }) {
+  const [scrolledPast, setScrolled] = useState(false)
+  const scrolled = solid || scrolledPast
   const [progress, setProgress] = useState(0)
   const [open, setOpen] = useState(false)
 
@@ -43,7 +45,7 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500',
+        'fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500 print:hidden',
         scrolled
           ? 'border-border bg-paper/85 text-ink backdrop-blur-xl'
           : 'border-transparent bg-transparent text-paper',
@@ -55,11 +57,11 @@ export function SiteHeader() {
         style={{ transform: `scaleX(${progress})` }}
       />
       <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        <a href="#top" aria-label="Peaceful Peak Preparedness — back to top">
+        <a href="/" aria-label="Peaceful Peak Preparedness — back to top">
           <Wordmark />
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 md:flex lg:gap-8">
+        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-8">
           {links.map((link) => (
             <a
               key={link.href}
@@ -73,10 +75,10 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <a
-            href="#begin"
+            href="/score"
             className="hidden rounded-full bg-brass px-5 py-2.5 text-sm font-semibold text-ink-deep transition-colors hover:bg-brass-bright sm:inline-flex"
           >
-            Start the Ascent
+            Take the Score
           </a>
           <button
             type="button"
@@ -85,7 +87,7 @@ export function SiteHeader() {
             aria-controls="mobile-nav"
             aria-label={open ? 'Close menu' : 'Open menu'}
             className={cn(
-              'grid h-10 w-10 place-items-center rounded-full border transition-colors md:hidden',
+              'grid h-10 w-10 place-items-center rounded-full border transition-colors lg:hidden',
               scrolled ? 'border-border' : 'border-paper/30',
             )}
           >
@@ -97,7 +99,7 @@ export function SiteHeader() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="border-t border-border bg-paper text-ink md:hidden"
+        className="border-t border-border bg-paper text-ink lg:hidden"
       >
         <nav aria-label="Mobile" className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 sm:px-8">
           {links.map((link) => (
@@ -111,11 +113,11 @@ export function SiteHeader() {
             </a>
           ))}
           <a
-            href="#begin"
+            href="/score"
             onClick={() => setOpen(false)}
             className="mt-2 rounded-full bg-brass px-5 py-3 text-center text-sm font-semibold text-ink-deep"
           >
-            Start the Ascent
+            Take the Score
           </a>
         </nav>
       </div>

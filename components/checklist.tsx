@@ -81,19 +81,17 @@ export function Checklist() {
 
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a
-                    href="https://www.peacefulpeakprep.com/courses"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/plan"
                     className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-ink-deep"
                   >
-                    Get the full checklist
+                    Build your full Navigator’s File
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                   <a
-                    href="#ecosystem"
+                    href="/base-camp"
                     className="inline-flex items-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/40"
                   >
-                    Start with the workbook
+                    Start the free 7-day course
                   </a>
                 </div>
               </Reveal>

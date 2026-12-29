@@ -7,7 +7,10 @@ import { Method } from '@/components/method'
 import { Pillars } from '@/components/pillars'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
+import { ScoreTeaser } from '@/components/score-teaser'
+import { Stories } from '@/components/stories'
 import { Story } from '@/components/story'
+import { Toolkit } from '@/components/toolkit'
 
 export default function Page() {
   return (
@@ -22,9 +25,12 @@ export default function Page() {
       <main id="main">
         <Hero />
         <Band />
+        <ScoreTeaser />
         <Method />
         <Pillars />
+        <Toolkit />
         <Story />
+        <Stories />
         <Ecosystem />
         <Fund />
         <Checklist />
