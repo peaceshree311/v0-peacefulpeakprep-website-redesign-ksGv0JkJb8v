@@ -114,7 +114,7 @@ export function NavigatorFile() {
   const loaded = useRef(false)
 
   useEffect(() => {
-    const match = window.location.hash.match(/d=([^&]+)/)
+    const match = window.location.hash.match(/^#(?:plan-|d=)([A-Za-z0-9_-]+)/)
     const fromLink = match ? decode(match[1]) : null
     if (fromLink) setPlan(fromLink)
     loaded.current = true
@@ -123,7 +123,8 @@ export function NavigatorFile() {
   useEffect(() => {
     if (!loaded.current) return
     const id = window.setTimeout(() => {
-      window.history.replaceState(null, '', `#d=${encode(plan)}`)
+      // "#plan-" keeps the hash a valid CSS id selector (base64url has no "=" padding) for tools that query location.hash.
+      window.history.replaceState(null, '', `#plan-${encode(plan)}`)
     }, 300)
     return () => window.clearTimeout(id)
   }, [plan])
