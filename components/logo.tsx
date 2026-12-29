@@ -1,18 +1,16 @@
+import Image from 'next/image'
 import { cn } from '@/lib/utils'
 
 export function PeakMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 40 40" fill="none" className={cn('h-9 w-9', className)} aria-hidden="true">
-      <circle cx="20" cy="20" r="18.5" stroke="currentColor" strokeWidth="1.4" opacity="0.5" />
-      <path
-        d="M7.5 27.5 15.8 13l4.6 7.6 2.9-4.4 9.2 11.3"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="25.8" cy="11.4" r="1.6" fill="currentColor" />
-    </svg>
+    <Image
+      src="/images/logo.png"
+      alt=""
+      width={512}
+      height={512}
+      className={cn('h-11 w-11 shrink-0 rounded-full', className)}
+      priority
+    />
   )
 }
 
