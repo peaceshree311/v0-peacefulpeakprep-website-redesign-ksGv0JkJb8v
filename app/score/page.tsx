@@ -14,7 +14,7 @@ export default function ScorePage() {
       eyebrow="Peak Readiness Score · 2 minutes"
       title={
         <>
-          How high is your household <em className="italic">already</em>?
+          How high is your household already?
         </>
       }
       intro="Nine honest questions across the five CARES pillars. No login, no email — just a score, an archetype, and your three next moves."

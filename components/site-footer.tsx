@@ -1,62 +1,61 @@
-import { Wordmark } from '@/components/logo'
+import Image from 'next/image'
+import Link from 'next/link'
+import { links } from '@/lib/links'
 
-const explore = [
-  { href: '/#method', label: 'The CARES Method' },
-  { href: '/#pillars', label: 'The Four Pillars' },
-  { href: '/#story', label: 'Our Story' },
-  { href: '/#ecosystem', label: 'The Ecosystem' },
-  { href: '/#fund', label: 'The pRyce-less Fund' },
+const tools = [
+  { href: '/score', label: 'Peak Readiness Score' },
+  { href: '/plan', label: 'Navigator’s File' },
+  { href: '/#method', label: 'CARES Method' },
+  { href: '/#base-camp', label: '5-Line Base Camp Checklist' },
 ]
 
-const programs = [
-  {
-    href: 'https://www.peacefulpeakprep.com/courses/p/the-peaceful-transition-workbook-1',
-    label: 'The Peaceful Transition Workbook',
-  },
-  { href: 'https://www.peacefulpeakprep.com/courses', label: 'Year-Round Masterclass' },
-  { href: 'https://www.peacefulpeakprep.com/featured-products', label: 'Ridge-Line Gear' },
-  { href: 'https://www.peacefulpeakprep.com/videos', label: 'Videos' },
+const mainSite = [
+  { href: links.main, label: 'Shop Packs & Workbook' },
+  { href: links.kit, label: 'Base Camp (7 Days)' },
 ]
 
 export function SiteFooter() {
   return (
-    <footer className="bg-ink-deep text-paper print:hidden">
+    <footer className="border-t border-brass/40 bg-ink-deep text-paper print:hidden">
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 lg:px-10">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Wordmark />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-paper/60">
-              Holistic, systematic preparedness for women and families — from the wild to the urban
-              jungle.
-            </p>
-            <p className="mt-6 font-serif text-lg italic text-brass-bright">
-              “Life is the extreme expedition.”
+            <Image
+              src="/images/logo.png"
+              alt="Peaceful Peak Preparedness circular badge"
+              width={512}
+              height={512}
+              className="h-24 w-24"
+            />
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-paper/65">
+              Quiet, practical readiness tools for women and families. Packs, workbooks and support live on
+              the main site.
             </p>
           </div>
 
-          <nav aria-label="Explore" className="md:col-span-2">
-            <p className="eyebrow text-paper/40">Explore</p>
-            <ul className="mt-4 space-y-2.5">
-              {explore.map((link) => (
+          <nav aria-label="Tools" className="md:col-span-2">
+            <p className="eyebrow text-paper/50">Tools</p>
+            <ul className="mt-4 space-y-3">
+              {tools.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="text-sm text-paper/70 transition-colors hover:text-paper">
+                  <Link href={link.href} className="text-sm text-paper/75 transition-colors hover:text-paper">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <nav aria-label="Programs" className="md:col-span-3">
-            <p className="eyebrow text-paper/40">Programs</p>
-            <ul className="mt-4 space-y-2.5">
-              {programs.map((link) => (
+          <nav aria-label="Main site" className="md:col-span-2">
+            <p className="eyebrow text-paper/50">Main site</p>
+            <ul className="mt-4 space-y-3">
+              {mainSite.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-paper/70 transition-colors hover:text-paper"
+                    className="text-sm text-paper/75 transition-colors hover:text-paper"
                   >
                     {link.label}
                   </a>
@@ -65,32 +64,29 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <div className="md:col-span-2">
-            <p className="eyebrow text-paper/40">Contact</p>
-            <ul className="mt-4 space-y-2.5 text-sm text-paper/70">
+          <div className="md:col-span-3">
+            <p className="eyebrow text-paper/50">Contact</p>
+            <ul className="mt-4 space-y-3 text-sm text-paper/75">
               <li>
-                <a href="tel:+19714721536" className="transition-colors hover:text-paper">
-                  (971) 472-1536
+                <a href={`mailto:${links.email}`} className="transition-colors hover:text-paper">
+                  {links.email}
                 </a>
               </li>
-              <li>Mon–Fri · 10am–6pm</li>
               <li>
-                <a
-                  href="https://www.peacefulpeakprep.com/contact-us"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-paper"
-                >
-                  Instagram / TikTok
+                <a href={links.phoneHref} className="transition-colors hover:text-paper">
+                  {links.phone}
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-paper/10 pt-6 text-xs text-paper/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Peaceful Peak Preparedness LLC. All rights reserved.</p>
-          <p className="uppercase tracking-[0.22em]">Oregon, USA · 45.5°N 122.6°W</p>
+        <div className="mt-14 space-y-3 border-t border-paper/15 pt-6 text-xs leading-relaxed text-paper/55">
+          <p>
+            Peaceful Peak Preparedness provides educational readiness planning tools—not emergency dispatch,
+            medical, or crisis intervention services.
+          </p>
+          <p>© 2026 Peaceful Peak Preparedness LLC. All rights reserved. Portland, Oregon.</p>
         </div>
       </div>
     </footer>

@@ -16,8 +16,8 @@ export function ScoreTeaser() {
         <div className="lg:col-span-5">
           <Reveal>
             <p className="eyebrow text-brass-bright">Peak Readiness Score · 2 minutes</p>
-            <h2 className="mt-4 font-serif text-4xl font-light leading-[1.05] tracking-[-0.015em] text-balance sm:text-5xl">
-              Find your altitude. <em className="italic">Then</em> send it to your sister.
+            <h2 className="mt-4 font-serif text-4xl leading-[1.05] tracking-[-0.015em] text-balance sm:text-5xl">
+              Find your altitude. Then send it to your sister.
             </h2>
             <p className="mt-5 max-w-md leading-relaxed text-paper/70">
               Nine questions, branched for solo women, families with kids and neurodiverse households. You get a score,
@@ -25,7 +25,7 @@ export function ScoreTeaser() {
             </p>
             <Link
               href="/score"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-brass px-6 py-3 text-sm font-semibold text-ink-deep transition-colors hover:bg-brass-bright"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-magenta px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-magenta-deep"
             >
               Take the Score
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -5,10 +5,10 @@ export function PeakMark({ className }: { className?: string }) {
   return (
     <Image
       src="/images/logo.png"
-      alt=""
+      alt="Peaceful Peak Preparedness circular badge"
       width={512}
       height={512}
-      className={cn('h-11 w-11 shrink-0 rounded-full', className)}
+      className={cn('h-12 w-12 shrink-0', className)}
       priority
     />
   )
@@ -16,12 +16,12 @@ export function PeakMark({ className }: { className?: string }) {
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cn('flex items-center gap-3', className)}>
+    <span className={cn('flex items-center gap-3.5', className)}>
       <PeakMark />
-      <span className="flex flex-col leading-none">
-        <span className="font-serif text-lg font-medium tracking-tight">Peaceful Peak</span>
-        <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.3em] opacity-70">
-          Preparedness
+      <span className="hidden flex-col leading-none sm:flex">
+        <span className="font-serif text-base font-bold tracking-tight">Peaceful Peak</span>
+        <span className="mt-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] opacity-70">
+          Tools Hub
         </span>
       </span>
     </span>

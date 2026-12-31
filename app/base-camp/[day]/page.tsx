@@ -47,10 +47,10 @@ export default async function LessonPage({ params }: Props) {
         <aside className="lg:col-span-5">
           <div className="rounded-3xl bg-ink-deep p-8 text-paper">
             <p className="eyebrow text-brass-bright">Today’s task</p>
-            <p className="mt-4 font-serif text-2xl font-light leading-snug">{lesson.task}</p>
+            <p className="mt-4 font-serif text-2xl leading-snug">{lesson.task}</p>
             <Link
               href="/plan"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-brass px-5 py-3 text-sm font-semibold text-ink-deep hover:bg-brass-bright"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-magenta px-5 py-3 text-sm font-semibold text-paper hover:bg-magenta-deep"
             >
               Open my Navigator’s File
             </Link>

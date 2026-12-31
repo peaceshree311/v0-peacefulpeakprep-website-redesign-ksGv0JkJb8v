@@ -31,8 +31,8 @@ export function ScoreRing({ score }: { score: number }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-serif text-7xl font-light leading-none sm:text-8xl">{score}</span>
-        <span className="mt-2 text-xs font-semibold uppercase tracking-[0.3em] text-paper/60">out of 10</span>
+        <span className="font-serif text-7xl leading-none sm:text-8xl">{score}</span>
+        <span className="mt-2 text-xs font-semibold font-mono uppercase tracking-[0.08em] text-paper/60">out of 10</span>
       </div>
     </div>
   )

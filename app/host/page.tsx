@@ -25,7 +25,7 @@ export default function HostPage() {
       eyebrow="Host Kit · Free"
       title={
         <>
-          One host. Ten neighbors. <em className="italic">One calmer</em> street.
+          One host. Ten neighbors. One calmer street.
         </>
       }
       intro="Everything you need to run a 60-minute Base Camp night at your church, school or moms’ group. No expertise required — the slides lead."
@@ -45,7 +45,7 @@ export default function HostPage() {
             />
           </div>
           <div className="rounded-3xl border border-border bg-card p-6">
-            <p className="eyebrow text-brass">Run of show · 60 min</p>
+            <p className="eyebrow text-ink-muted">Run of show · 60 min</p>
             <ol className="mt-4 flex flex-col gap-3">
               {runOfShow.map(([time, item]) => (
                 <li key={time} className="flex gap-4 text-sm">
@@ -56,7 +56,7 @@ export default function HostPage() {
             </ol>
           </div>
           <div className="rounded-3xl border border-border bg-card p-6">
-            <p className="eyebrow text-brass">Bring</p>
+            <p className="eyebrow text-ink-muted">Bring</p>
             <ul className="mt-4 flex flex-col gap-2 text-sm">
               {bring.map((item) => (
                 <li key={item}>— {item}</li>

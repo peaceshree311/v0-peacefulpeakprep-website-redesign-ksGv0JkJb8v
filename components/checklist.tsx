@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
+import { links } from '@/lib/links'
 import { cn } from '@/lib/utils'
 
 const items = [
@@ -34,15 +35,15 @@ export function Checklist() {
   }
 
   return (
-    <section id="begin" className="bg-paper py-24 sm:py-32">
+    <section id="base-camp" className="bg-paper py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="rounded-3xl border border-border bg-card p-6 sm:p-10 lg:p-14">
+        <div className="rounded-lg border border-brass/50 bg-card p-6 sm:p-10 lg:p-14">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <Reveal>
-                <p className="eyebrow text-brass">Base Camp · Free</p>
-                <h2 className="mt-4 font-serif text-4xl font-light leading-[1.05] tracking-[-0.015em] text-balance sm:text-5xl">
-                  Your first <em className="italic">five lines</em>.
+                <p className="eyebrow text-ink-muted">5-Line Base Camp Checklist · Free</p>
+                <h2 className="mt-4 font-serif text-4xl leading-[1.05] tracking-[-0.015em] text-balance sm:text-5xl">
+                  Your first five lines.
                 </h2>
                 <p className="mt-5 max-w-md leading-relaxed text-ink-muted">
                   Try the checklist right here. Tick what is already true — the ring keeps your
@@ -74,7 +75,7 @@ export function Checklist() {
                       </span>
                     </span>
                   </div>
-                  <p role="status" className="font-serif text-xl font-light leading-snug text-ink">
+                  <p role="status" className="font-serif text-xl leading-snug text-ink">
                     {messages[count]}
                   </p>
                 </div>
@@ -88,7 +89,9 @@ export function Checklist() {
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                   <a
-                    href="/base-camp"
+                    href={links.kit}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/40"
                   >
                     Start the free 7-day course

@@ -102,7 +102,7 @@ function Section({ letter, title, children }: { letter: string; title: string; c
     <section className="rounded-3xl border border-border bg-card p-6 sm:p-8">
       <div className="flex items-center gap-4">
         <span className="grid h-10 w-10 place-items-center rounded-full bg-ink font-serif text-lg text-paper">{letter}</span>
-        <h2 className="font-serif text-2xl font-light">{title}</h2>
+        <h2 className="font-serif text-2xl">{title}</h2>
       </div>
       <div className="mt-6 flex flex-col gap-4">{children}</div>
     </section>
@@ -204,7 +204,7 @@ export function NavigatorFile() {
             {plan.people.map((person, index) => (
               <div key={index} className="rounded-2xl border border-border p-5">
                 <div className="flex items-center justify-between">
-                  <p className="eyebrow text-brass">Person {index + 1}</p>
+                  <p className="eyebrow text-ink-muted">Person {index + 1}</p>
                   {plan.people.length > 1 && (
                     <button
                       type="button"
@@ -297,14 +297,14 @@ export function NavigatorFile() {
           <div className="sticky top-24 flex flex-col gap-4">
             <div className="rounded-3xl bg-ink-deep p-6 text-paper sm:p-8">
               <p className="eyebrow text-brass-bright">File complete</p>
-              <p className="mt-3 font-serif text-6xl font-light">{percent}%</p>
+              <p className="mt-3 font-serif text-6xl">{percent}%</p>
               <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-paper/10">
                 <div className="h-full rounded-full bg-brass-bright transition-[width] duration-500" style={{ width: `${percent}%` }} />
               </div>
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brass px-5 py-3 text-sm font-semibold text-ink-deep transition-colors hover:bg-brass-bright"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-magenta px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-magenta-deep"
               >
                 <FileDown className="h-4 w-4" aria-hidden="true" />
                 Download PDF
@@ -332,7 +332,7 @@ export function NavigatorFile() {
       <article className="hidden print:block">
         <header className="flex items-center justify-between border-b-2 border-ink pb-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em]">Navigator’s File</p>
+            <p className="text-xs font-semibold font-mono uppercase tracking-[0.08em]">Navigator’s File</p>
             <h1 className="mt-1 font-serif text-3xl">{plan.family || 'Our household'}</h1>
           </div>
           <PeakMark className="h-12 w-12" />

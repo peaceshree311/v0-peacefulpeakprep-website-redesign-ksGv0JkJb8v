@@ -29,7 +29,7 @@ export function ShareActions({ text, imagePath }: { text: string; imagePath?: st
 
   return (
     <div className="flex flex-wrap gap-3">
-      <button type="button" onClick={share} className={`${button} bg-brass text-ink-deep hover:bg-brass-bright`}>
+      <button type="button" onClick={share} className={`${button} bg-magenta text-paper hover:bg-magenta-deep`}>
         <Share2 className="h-4 w-4" aria-hidden="true" />
         Share
       </button>

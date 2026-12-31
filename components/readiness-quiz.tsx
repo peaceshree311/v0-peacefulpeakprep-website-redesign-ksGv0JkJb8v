@@ -78,7 +78,7 @@ export function ReadinessQuiz() {
         <div className="min-h-[22rem] lg:col-span-8" aria-live="polite">
           {!household ? (
             <div key="household" className="animate-in fade-in slide-in-from-bottom-3 duration-500">
-              <h2 className="font-serif text-3xl font-light leading-tight text-balance sm:text-4xl">
+              <h2 className="font-serif text-3xl leading-tight text-balance sm:text-4xl">
                 Whose readiness are we measuring?
               </h2>
               <div className="mt-8 grid gap-3 sm:grid-cols-3">
@@ -98,10 +98,10 @@ export function ReadinessQuiz() {
             </div>
           ) : question ? (
             <div key={step} className="animate-in fade-in slide-in-from-bottom-3 duration-500">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-paper/50">
+              <p className="text-xs font-semibold font-mono uppercase tracking-[0.08em] text-paper/50">
                 {pillarNames[question.pillar]}
               </p>
-              <h2 className="mt-3 font-serif text-3xl font-light leading-tight text-balance sm:text-4xl">
+              <h2 className="mt-3 font-serif text-3xl leading-tight text-balance sm:text-4xl">
                 {promptFor(question, household)}
               </h2>
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -127,7 +127,7 @@ export function ReadinessQuiz() {
               </div>
             </div>
           ) : (
-            <p className="font-serif text-3xl font-light">Reading your altitude…</p>
+            <p className="font-serif text-3xl">Reading your altitude…</p>
           )}
 
           {household && !finishing && (

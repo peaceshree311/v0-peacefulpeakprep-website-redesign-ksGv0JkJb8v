@@ -37,7 +37,7 @@ export function HostDeck() {
             {index + 1} / {slides.length}
           </p>
         </div>
-        <h3 key={index} className="max-w-3xl animate-in fade-in slide-in-from-bottom-2 font-serif text-3xl font-light leading-tight text-balance duration-500 sm:text-5xl">
+        <h3 key={index} className="max-w-3xl animate-in fade-in slide-in-from-bottom-2 font-serif text-3xl leading-tight text-balance duration-500 sm:text-5xl">
           {slide.title}
         </h3>
         <div className="flex gap-1.5">

@@ -42,10 +42,10 @@ export default async function ResultPage({ params }: Props) {
             </div>
             <div className="lg:col-span-7">
               <p className="eyebrow text-brass-bright">Peak Readiness · {household?.label}</p>
-              <h1 className="mt-4 font-serif text-5xl font-light leading-none tracking-[-0.02em] sm:text-7xl">
+              <h1 className="mt-4 font-serif text-5xl leading-none tracking-[-0.02em] sm:text-7xl">
                 {result.archetype.name}
               </h1>
-              <p className="mt-4 font-serif text-2xl font-light italic text-paper/80 sm:text-3xl">
+              <p className="mt-4 font-serif text-2xl italic text-paper/80 sm:text-3xl">
                 “{result.archetype.line}”
               </p>
 
@@ -54,7 +54,7 @@ export default async function ResultPage({ params }: Props) {
                   <li
                     key={item.name}
                     className={cn(
-                      'rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em]',
+                      'rounded-full border px-3 py-1 text-xs font-semibold font-mono uppercase tracking-[0.08em]',
                       item.name === result.archetype.name
                         ? 'border-brass-bright bg-brass-bright text-ink-deep'
                         : 'border-paper/15 text-paper/50',
@@ -78,8 +78,8 @@ export default async function ResultPage({ params }: Props) {
         <section className="bg-paper py-20 sm:py-28">
           <div className="mx-auto grid max-w-7xl gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
             <div className="lg:col-span-5">
-              <p className="eyebrow text-brass">By pillar</p>
-              <h2 className="mt-4 font-serif text-3xl font-light leading-tight sm:text-4xl">Where your altitude comes from</h2>
+              <p className="eyebrow text-ink-muted">By pillar</p>
+              <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">Where your altitude comes from</h2>
               <ul className="mt-8 flex flex-col gap-5">
                 {result.pillars.map((item) => (
                   <li key={item.pillar}>
@@ -99,7 +99,7 @@ export default async function ResultPage({ params }: Props) {
             </div>
 
             <div className="lg:col-span-7">
-              <p className="eyebrow text-brass">Your next three moves</p>
+              <p className="eyebrow text-ink-muted">Your next three moves</p>
               <ol className="mt-6 flex flex-col gap-4">
                 {result.steps.map((step, index) => (
                   <li key={step.title}>
@@ -107,7 +107,7 @@ export default async function ResultPage({ params }: Props) {
                       href={step.href}
                       className="group flex items-start gap-5 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-brass"
                     >
-                      <span className="font-serif text-3xl font-light text-brass">{index + 1}</span>
+                      <span className="font-serif text-3xl text-brass">{index + 1}</span>
                       <span className="flex-1">
                         <span className="block font-serif text-xl sm:text-2xl">{step.title}</span>
                         <span className="mt-2 block leading-relaxed text-ink-muted">{step.body}</span>

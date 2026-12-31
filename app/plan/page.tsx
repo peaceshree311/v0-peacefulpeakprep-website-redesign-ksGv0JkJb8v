@@ -14,7 +14,7 @@ export default function PlanPage() {
       eyebrow="Navigator’s File · Free"
       title={
         <>
-          The plan your family <em className="italic">keeps</em>.
+          The plan your family keeps.
         </>
       }
       intro="Fill it in once, download it as a PDF for the fridge and the go-bag, and send the link to everyone who should add their part."

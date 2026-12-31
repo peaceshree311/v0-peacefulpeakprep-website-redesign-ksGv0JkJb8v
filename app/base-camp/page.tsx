@@ -15,7 +15,7 @@ export default function BaseCampPage() {
       eyebrow="Base Camp · 7 days · Free"
       title={
         <>
-          One week. Five minutes a day. <em className="italic">Calmer</em> by Sunday.
+          One week. Five minutes a day. Calmer by Sunday.
         </>
       }
       intro="Each day is one short lesson and one small task. Do them in order — every task builds the next."
@@ -33,7 +33,7 @@ export default function BaseCampPage() {
                 <p className={`eyebrow ${index === 0 ? 'text-brass-bright' : 'text-brass'}`}>
                   Day {index + 1} · {lesson.pillar}
                 </p>
-                <h2 className={`mt-4 font-serif font-light leading-tight ${index === 0 ? 'text-4xl sm:text-5xl' : 'text-2xl'}`}>
+                <h2 className={`mt-4 font-serif leading-tight ${index === 0 ? 'text-4xl sm:text-5xl' : 'text-2xl'}`}>
                   {lesson.title}
                 </h2>
                 {index === 0 && <p className="mt-4 leading-relaxed text-paper/70">{lesson.body[0]}</p>}
