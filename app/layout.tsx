@@ -1,26 +1,34 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Fraunces, Manrope } from 'next/font/google'
+import { IBM_Plex_Mono, Inter, Merriweather } from 'next/font/google'
 import './globals.css'
 
-const fraunces = Fraunces({
+const merriweather = Merriweather({
   subsets: ['latin'],
-  variable: '--font-fraunces',
-  axes: ['opsz'],
+  weight: '700',
   style: ['normal', 'italic'],
+  variable: '--font-merriweather',
   display: 'swap',
 })
 
-const manrope = Manrope({
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-manrope',
+  weight: ['400', '500'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-plex-mono',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://peacefulpeakprep.com'),
+  metadataBase: new URL('https://tools.peacefulpeakprep.com'),
   title: {
-    default: 'Peaceful Peak Preparedness — Transform Panic into Purpose',
+    default: 'Peaceful Peak Tools — Readiness Score & Navigator’s File',
     template: '%s · Peaceful Peak Preparedness',
   },
   description:
@@ -36,22 +44,21 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'Peaceful Peak Preparedness',
-    title: 'Peaceful Peak Preparedness — Transform Panic into Purpose',
+    title: 'Peaceful Peak Tools — Readiness Score & Navigator’s File',
     description:
-      'A holistic, systematic blueprint for women and families. Preparedness that feels like peace, not panic.',
-    images: [{ url: '/images/hero-vista.png', width: 1200, height: 630, alt: 'A calm mountain ridge at dawn' }],
+      'Quiet, practical readiness tools for women and families: the Peak Readiness Score, the Navigator’s File and the CARES method.',
+    images: [{ url: '/images/logo.png', width: 512, height: 512, alt: 'Peaceful Peak Preparedness circular badge' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Peaceful Peak Preparedness — Transform Panic into Purpose',
-    description: 'A holistic, systematic blueprint for women and families.',
-    images: ['/images/hero-vista.png'],
+    title: 'Peaceful Peak Tools — Readiness Score & Navigator’s File',
+    description: 'Quiet, practical readiness tools for women and families.',
+    images: ['/images/logo.png'],
   },
   icons: {
     icon: [
       { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
       { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
     ],
     apple: '/apple-icon.png',
   },
@@ -60,7 +67,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0c181d',
+  themeColor: '#1c1f22',
   colorScheme: 'light',
 }
 
@@ -72,7 +79,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="bg-background">
       <body
-        className={`${fraunces.variable} ${manrope.variable} bg-background font-sans text-foreground antialiased`}
+        className={`${merriweather.variable} ${inter.variable} ${plexMono.variable} bg-background font-sans text-foreground antialiased`}
       >
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

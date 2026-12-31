@@ -21,7 +21,7 @@ const steps = [
     letter: 'R',
     word: 'Resources',
     tag: 'Layered and vetted',
-    copy: 'From a 72-hour water-and-light plan to the three tiers of the Ridge-Line Array — gear sized for your real life, not a bunker.',
+    copy: 'From a 72-hour water-and-light plan to layered, vetted gear sized for your real life, not a bunker.',
   },
   {
     letter: 'E',
@@ -46,15 +46,15 @@ export function Method() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <Reveal>
-              <p className="eyebrow text-brass">The CARES Method</p>
-              <h2 className="mt-4 font-serif text-4xl font-light leading-[1.05] tracking-[-0.015em] text-balance sm:text-5xl">
-                Five quiet steps from <em className="italic">panic</em> to protocol.
+              <p className="eyebrow text-ink-muted">The CARES Method</p>
+              <h2 className="mt-4 font-serif text-4xl leading-[1.05] tracking-[-0.015em] text-balance sm:text-5xl">
+                Five quiet steps from panic to protocol.
               </h2>
               <p className="mt-5 max-w-md leading-relaxed text-ink-muted">
                 Preparedness is not a bunker or a bug-out bag. It is a sequence — practiced until it
                 feels like second nature. Select a step to see how the system works.
               </p>
-              <div className="mt-8 hidden items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-ink-muted lg:flex">
+              <div className="mt-8 hidden items-center gap-3 text-[11px] font-semibold font-mono uppercase tracking-[0.08em] text-ink-muted lg:flex">
                 <span className="h-px w-10 bg-brass" aria-hidden="true" />
                 Tap a letter to explore
               </div>
@@ -77,7 +77,7 @@ export function Method() {
                       >
                         <span
                           className={cn(
-                            'w-8 font-serif text-4xl font-light leading-none transition-colors duration-300 sm:w-10 sm:text-5xl',
+                            'w-8 font-serif text-4xl leading-none transition-colors duration-300 sm:w-10 sm:text-5xl',
                             open ? 'text-brass' : 'text-ink/35 group-hover:text-ink/60',
                           )}
                         >
@@ -92,7 +92,7 @@ export function Method() {
                           >
                             {step.word}
                           </span>
-                          <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-[0.22em] text-ink-muted">
+                          <span className="mt-0.5 block text-[11px] font-semibold font-mono uppercase tracking-[0.08em] text-ink-muted">
                             {step.tag}
                           </span>
                         </span>

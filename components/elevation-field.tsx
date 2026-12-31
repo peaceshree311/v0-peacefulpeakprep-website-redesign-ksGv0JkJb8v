@@ -47,7 +47,7 @@ export function ElevationField({ className }: { className?: string }) {
         }
         const focus = Math.exp(-Math.abs(i - middle) * 0.28)
         const alpha = 0.08 + 0.38 * focus
-        ctx.strokeStyle = `rgba(208, 167, 98, ${alpha.toFixed(3)})`
+        ctx.strokeStyle = `rgba(196, 147, 50, ${alpha.toFixed(3)})`
         ctx.lineWidth = i === Math.round(middle) ? 1.5 : 1
         ctx.stroke()
       }

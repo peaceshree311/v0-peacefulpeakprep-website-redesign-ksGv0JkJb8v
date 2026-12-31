@@ -5,8 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-manrope), 'Manrope', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-merriweather), 'Merriweather', Georgia, serif;
+  --font-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
 
   --color-background: var(--paper);
   --color-foreground: var(--ink);
@@ -34,7 +35,12 @@
   --color-ink-muted: var(--ink-muted);
   --color-brass: var(--brass);
   --color-brass-bright: var(--brass-bright);
-  --color-sage: var(--sage);
+  --color-sage: var(--olive);
+  --color-teal: var(--teal);
+  --color-olive: var(--olive);
+  --color-concrete: var(--concrete);
+  --color-magenta: var(--magenta);
+  --color-magenta-deep: var(--magenta-deep);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -47,17 +53,25 @@
 
 :root {
   color-scheme: light;
-  --paper: oklch(0.953 0.014 87);
-  --paper-deep: oklch(0.915 0.02 87);
-  --card: oklch(0.975 0.009 87);
-  --ink: oklch(0.265 0.029 222);
-  --ink-deep: oklch(0.205 0.03 222);
-  --ink-muted: oklch(0.47 0.017 222);
-  --brass: oklch(0.64 0.088 80);
-  --brass-bright: oklch(0.79 0.088 82);
-  --sage: oklch(0.655 0.032 163);
-  --line: oklch(0.265 0.029 222 / 0.14);
-  --radius: 0.75rem;
+  --asphalt: #1c1f22;
+  --teal: #18444d;
+  --olive: #3e4a42;
+  --concrete: #52585e;
+  --mist: #e6e8ea;
+  --magenta: #8e3a59;
+  --magenta-deep: #7a304b;
+  --gold: #c49332;
+
+  --paper: var(--mist);
+  --paper-deep: color-mix(in srgb, var(--mist) 90%, var(--concrete));
+  --card: var(--mist);
+  --ink: var(--asphalt);
+  --ink-deep: var(--asphalt);
+  --ink-muted: var(--concrete);
+  --brass: var(--gold);
+  --brass-bright: var(--gold);
+  --line: color-mix(in srgb, var(--concrete) 32%, transparent);
+  --radius: 0.5rem;
 }
 
 @layer base {
@@ -70,8 +84,13 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-background text-foreground;
-    letter-spacing: -0.005em;
+    @apply bg-background font-sans text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 700;
   }
   ::selection {
     background: var(--brass);
@@ -86,7 +105,7 @@
 
 @layer utilities {
   .eyebrow {
-    @apply font-sans text-[11px] font-semibold uppercase tracking-[0.28em];
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.08em];
   }
   .reveal {
     opacity: 0;
@@ -137,6 +156,16 @@
 
 .animate-cue {
   animation: cue 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
