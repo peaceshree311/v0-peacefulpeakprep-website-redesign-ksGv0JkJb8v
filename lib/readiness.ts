@@ -111,20 +111,20 @@ const nextSteps: Record<Pillar, { title: string; body: string; href: string; cta
   R: {
     title: 'Stage your first 72 hours',
     body: 'Water, light and power sized for your real home — not a bunker.',
-    href: '/guides/72-hour-kit-rental-apartment',
-    cta: 'Read the guide',
+    href: '/#base-camp',
+    cta: 'Get the checklist',
   },
   E: {
     title: 'Run one drill this month',
     body: 'A ten-minute practice turns a procedure into muscle memory. Bring friends.',
-    href: '/host',
-    cta: 'Get the host kit',
+    href: '/base-camp/1',
+    cta: 'Start the drills',
   },
   S: {
     title: 'Harden the most likely risk',
     body: 'Choose the one disruption most likely where you live and close its biggest gap.',
-    href: '/guides',
-    cta: 'Find your guide',
+    href: '/plan',
+    cta: 'Build my file',
   },
 }
 

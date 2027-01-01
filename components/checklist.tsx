@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowUpRight, Check } from 'lucide-react'
+import Link from 'next/link'
+import { Check } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { links } from '@/lib/links'
 import { cn } from '@/lib/utils'
@@ -37,7 +38,7 @@ export function Checklist() {
   return (
     <section id="base-camp" className="bg-paper py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="rounded-lg border border-brass/50 bg-card p-6 sm:p-10 lg:p-14">
+        <div className="rounded-3xl border border-border bg-white/60 p-6 shadow-[0_24px_60px_-30px_rgba(28,31,34,0.35)] sm:p-10 lg:p-14">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <Reveal>
@@ -81,18 +82,17 @@ export function Checklist() {
                 </div>
 
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <a
+                  <Link
                     href="/plan"
-                    className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-ink-deep"
+                    className="inline-flex items-center rounded-full bg-magenta px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.08em] text-paper transition-colors hover:bg-magenta-deep"
                   >
                     Build your full Navigator’s File
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                  </Link>
                   <a
                     href={links.kit}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/40"
+                    className="inline-flex items-center rounded-full border border-ink/25 px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink transition-colors hover:border-ink/60"
                   >
                     Start the free 7-day course
                   </a>

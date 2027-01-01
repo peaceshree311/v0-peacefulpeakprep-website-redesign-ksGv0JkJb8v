@@ -11,13 +11,16 @@ export function ScoreTeaser() {
   const [active, setActive] = useState(0)
 
   return (
-    <section id="score" className="bg-ink-deep py-24 text-paper sm:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
+    <section
+      id="score"
+      className="relative overflow-hidden bg-[linear-gradient(160deg,var(--asphalt)_0%,var(--teal)_100%)] py-24 text-paper sm:py-32"
+    >
+      <div className="relative mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-5">
           <Reveal>
             <p className="eyebrow text-brass-bright">Peak Readiness Score · 2 minutes</p>
             <h2 className="mt-4 font-serif text-4xl leading-[1.05] tracking-[-0.015em] text-balance sm:text-5xl">
-              Find your altitude. Then send it to your sister.
+              Find your altitude. <em className="text-brass">Then send it</em> to your sister.
             </h2>
             <p className="mt-5 max-w-md leading-relaxed text-paper/70">
               Nine questions, branched for solo women, families with kids and neurodiverse households. You get a score,
@@ -25,7 +28,7 @@ export function ScoreTeaser() {
             </p>
             <Link
               href="/score"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-magenta px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-magenta-deep"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-magenta px-7 py-4 font-mono text-xs font-medium uppercase tracking-[0.08em] text-paper transition-colors hover:bg-magenta-deep"
             >
               Take the Score
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

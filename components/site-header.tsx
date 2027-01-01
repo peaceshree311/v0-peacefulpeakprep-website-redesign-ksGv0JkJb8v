@@ -14,7 +14,7 @@ const links = [
 ]
 
 const ctaClass =
-  'inline-flex items-center justify-center rounded-md bg-magenta px-5 py-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-paper transition-colors hover:bg-magenta-deep'
+  'inline-flex items-center justify-center rounded-full bg-magenta px-5 py-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-paper transition-colors hover:bg-magenta-deep'
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)

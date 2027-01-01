@@ -21,11 +21,11 @@ const steps = [
 
 export function NextSteps() {
   return (
-    <section id="next-steps" className="bg-ink-deep py-24 text-paper sm:py-32">
+    <section id="next-steps" className="bg-paper pb-24 sm:pb-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>
-          <p className="eyebrow text-brass">Next steps</p>
-          <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-[1.15] text-balance sm:text-5xl">
+          <p className="eyebrow text-ink-muted">Next steps</p>
+          <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-[1.15] text-balance text-ink sm:text-5xl">
             Keep climbing, one quiet step at a time.
           </h2>
         </Reveal>
@@ -37,7 +37,7 @@ export function NextSteps() {
                 href={step.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col rounded-lg border border-paper/20 p-8 transition-colors hover:border-brass sm:p-10"
+                className="group flex h-full flex-col rounded-3xl border border-paper/10 bg-ink-deep p-8 text-paper shadow-[0_24px_60px_-30px_rgba(28,31,34,0.6)] transition-colors hover:border-brass sm:p-10"
               >
                 <p className="eyebrow text-brass">{step.kicker}</p>
                 <h3 className="mt-4 font-serif text-3xl">{step.title}</h3>
