@@ -6,7 +6,9 @@ const tools = [
   { href: '/score', label: 'Peak Readiness Score' },
   { href: '/plan', label: 'Navigator’s File' },
   { href: '/#method', label: 'CARES Method' },
+  { href: '/#pillars', label: 'The Four Pillars' },
   { href: '/#base-camp', label: '5-Line Base Camp Checklist' },
+  { href: '/#fund', label: 'The pRyce-less Fund' },
 ]
 
 const mainSite = [
@@ -27,7 +29,8 @@ export function SiteFooter() {
               height={512}
               className="h-24 w-24"
             />
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-paper/65">
+            <p className="mt-6 font-serif text-2xl italic text-brass">Life is the extreme expedition.</p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-paper/65">
               Quiet, practical readiness tools for women and families. Packs, workbooks and support live on
               the main site.
             </p>
@@ -77,16 +80,16 @@ export function SiteFooter() {
                   {links.phone}
                 </a>
               </li>
+              <li className="eyebrow text-paper/60">Oregon, USA · 45.5°N 122.6°W</li>
             </ul>
           </div>
         </div>
 
         <div className="mt-14 space-y-3 border-t border-paper/15 pt-6 text-xs leading-relaxed text-paper/55">
           <p>
-            Peaceful Peak Preparedness provides educational readiness planning tools—not emergency dispatch,
-            medical, or crisis intervention services.
+            Educational readiness planning only — not emergency dispatch, medical, or crisis intervention services.
           </p>
-          <p>© 2026 Peaceful Peak Preparedness LLC. All rights reserved. Portland, Oregon.</p>
+          <p>© 2026 Peaceful Peak Preparedness LLC</p>
         </div>
       </div>
     </footer>

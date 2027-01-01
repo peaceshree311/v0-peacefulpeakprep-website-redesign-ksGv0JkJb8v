@@ -47,62 +47,61 @@ export function Method() {
           <div className="lg:col-span-5">
             <Reveal>
               <p className="eyebrow text-ink-muted">The CARES Method</p>
-              <h2 className="mt-4 font-serif text-4xl leading-[1.05] tracking-[-0.015em] text-balance sm:text-5xl">
-                Five quiet steps from panic to protocol.
+              <h2 className="mt-4 font-serif text-4xl leading-[1.1] tracking-[-0.015em] text-balance sm:text-5xl">
+                Five quiet steps from{' '}
+                <em className="text-teal underline decoration-brass decoration-2 underline-offset-[0.2em]">panic</em> to
+                protocol.
               </h2>
               <p className="mt-5 max-w-md leading-relaxed text-ink-muted">
-                Preparedness is not a bunker or a bug-out bag. It is a sequence — practiced until it
-                feels like second nature. Select a step to see how the system works.
+                Preparedness is not a bunker or a bug-out bag. It is a sequence — practiced until it feels like second
+                nature. Select a step to see how the system works.
               </p>
-              <div className="mt-8 hidden items-center gap-3 text-[11px] font-semibold font-mono uppercase tracking-[0.08em] text-ink-muted lg:flex">
+              <div className="eyebrow mt-8 hidden items-center gap-3 text-ink-muted lg:flex">
                 <span className="h-px w-10 bg-brass" aria-hidden="true" />
-                Tap a letter to explore
+                Select a letter to explore
               </div>
             </Reveal>
           </div>
 
           <div className="lg:col-span-7">
             <Reveal delay={120}>
-              <ul className="border-t border-border">
+              <ul className="flex flex-col gap-3">
                 {steps.map((step, index) => {
                   const open = index === active
                   return (
-                    <li key={step.letter} className="border-b border-border">
+                    <li
+                      key={step.letter}
+                      className={cn(
+                        'rounded-2xl border bg-card transition-shadow duration-500',
+                        open
+                          ? 'border-brass/60 shadow-[0_18px_40px_-20px_rgba(28,31,34,0.35)]'
+                          : 'border-border shadow-[0_1px_2px_rgba(28,31,34,0.06)]',
+                      )}
+                    >
                       <button
                         type="button"
-                        onClick={() => setActive(index)}
+                        onClick={() => setActive(open ? -1 : index)}
                         aria-expanded={open}
                         aria-controls={`cares-panel-${step.letter}`}
-                        className="group flex w-full items-center gap-5 py-5 text-left sm:gap-8"
+                        className="group flex w-full items-center gap-5 px-5 py-5 text-left sm:gap-7 sm:px-7"
                       >
                         <span
                           className={cn(
-                            'w-8 font-serif text-4xl leading-none transition-colors duration-300 sm:w-10 sm:text-5xl',
-                            open ? 'text-brass' : 'text-ink/35 group-hover:text-ink/60',
+                            'w-10 font-serif text-5xl leading-none transition-colors duration-300 sm:w-14 sm:text-6xl',
+                            open ? 'text-teal' : 'text-ink/30 group-hover:text-ink/55',
                           )}
                         >
                           {step.letter}
                         </span>
                         <span className="flex-1">
-                          <span
-                            className={cn(
-                              'block font-serif text-2xl transition-colors duration-300 sm:text-3xl',
-                              open ? 'text-ink' : 'text-ink/70',
-                            )}
-                          >
-                            {step.word}
-                          </span>
-                          <span className="mt-0.5 block text-[11px] font-semibold font-mono uppercase tracking-[0.08em] text-ink-muted">
-                            {step.tag}
-                          </span>
+                          <span className="block font-serif text-2xl text-ink sm:text-3xl">{step.word}</span>
+                          <span className="eyebrow mt-1 block text-ink-muted">{step.tag}</span>
                         </span>
                         <span
                           aria-hidden="true"
                           className={cn(
-                            'grid h-8 w-8 shrink-0 place-items-center rounded-full border text-lg leading-none transition-all duration-500',
-                            open
-                              ? 'rotate-45 border-brass bg-brass text-ink-deep'
-                              : 'border-border text-ink-muted',
+                            'grid h-9 w-9 shrink-0 place-items-center rounded-full text-xl leading-none transition-all duration-500',
+                            open ? 'rotate-45 bg-brass text-ink-deep' : 'bg-teal text-paper group-hover:bg-ink',
                           )}
                         >
                           +
@@ -116,7 +115,7 @@ export function Method() {
                         )}
                       >
                         <div className="overflow-hidden">
-                          <p className="max-w-xl pb-6 pl-13 leading-relaxed text-ink-muted sm:pl-18 sm:text-lg">
+                          <p className="max-w-xl px-5 pb-6 leading-relaxed text-ink-muted sm:pl-[5.75rem] sm:pr-7 sm:text-lg">
                             {step.copy}
                           </p>
                         </div>
