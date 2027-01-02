@@ -5,6 +5,7 @@ import { links } from '@/lib/links'
 const tools = [
   { href: '/score', label: 'Peak Readiness Score' },
   { href: '/plan', label: 'Navigator’s File' },
+  { href: '/drills', label: 'CARES Scenario Drills' },
   { href: '/#method', label: 'CARES Method' },
   { href: '/#pillars', label: 'The Four Pillars' },
   { href: '/#base-camp', label: '5-Line Base Camp Checklist' },
