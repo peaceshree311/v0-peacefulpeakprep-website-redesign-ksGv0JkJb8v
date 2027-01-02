@@ -9,6 +9,7 @@ import { links as siteLinks } from '@/lib/links'
 const links = [
   { href: '/score', label: 'Peak Readiness Score' },
   { href: '/plan', label: 'Navigator’s File' },
+  { href: '/drills', label: 'Drills' },
   { href: '/#method', label: 'CARES Method' },
   { href: siteLinks.main, label: 'Main Site & Packs', external: true },
 ]

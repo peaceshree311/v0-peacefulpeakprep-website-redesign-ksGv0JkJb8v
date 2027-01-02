@@ -1,0 +1,748 @@
+[
+  {
+    "id": "earthquake",
+    "title": "Earthquake",
+    "icon": "earthquake",
+    "kind": "safety",
+    "cares": ["C", "A", "E", "S"],
+    "blurb": "The floor starts to roll. Practice Drop, Cover, and Hold On until it is muscle memory.",
+    "minutes": 4,
+    "practiceNotice": false,
+    "intro": "You are at home on an ordinary afternoon. Nothing about the next ten seconds will feel ordinary, which is exactly why we rehearse it now.",
+    "start": "eq-shake",
+    "source": "Based on ShakeOut / FEMA / Red Cross guidance: Drop, Cover, and Hold On.",
+    "steps": [
+      {
+        "id": "eq-shake",
+        "cares": "E",
+        "scene": "The mug on your table starts to slide. The floor rolls under your feet, and the windows hum.",
+        "prompt": "The shaking has just started. What do you do first?",
+        "note": "Most injuries in earthquakes come from falling objects and flying glass, not collapsing buildings.",
+        "steadier": "Drop to your hands and knees, take cover under a sturdy table or desk, and hold on.",
+        "choices": [
+          {
+            "id": "drop-cover-hold",
+            "label": "Drop to hands and knees, get under the sturdy table, and hold on.",
+            "outcome": "You are low, covered and gripping the table leg. Things rattle, but nothing is coming down on your head.",
+            "why": "Drop, Cover, and Hold On keeps you from being knocked over and protects your head and neck.",
+            "quality": "steady",
+            "mood": "grounded",
+            "next": "eq-during"
+          },
+          {
+            "id": "run-outside",
+            "label": "Sprint for the front door and get outside.",
+            "outcome": "Halfway across the room the floor lurches and a framed photo drops off the wall beside you. Moving while the ground shakes is the riskiest part.",
+            "why": "Trying to move during shaking is how most people get hurt. Falls and falling objects are the main hazards.",
+            "quality": "steeper",
+            "mood": "tense",
+            "next": "eq-reroute"
+          },
+          {
+            "id": "doorway",
+            "label": "Stand in the doorway, like you were once told.",
+            "outcome": "You brace in the frame, but the door swings and you can feel how little it protects you from anything falling.",
+            "why": "Doorways are not safer in modern buildings. A sturdy table covers your head and body far better.",
+            "quality": "workable",
+            "mood": "curious",
+            "next": "eq-reroute"
+          }
+        ]
+      },
+      {
+        "id": "eq-reroute",
+        "cares": "C",
+        "scene": "You catch yourself. A small, steady voice in your head says: you can still fix the plan.",
+        "prompt": "Shaking is still going. What is your best adjustment right now?",
+        "steadier": "Drop where you are, cover your head and neck, and crawl only if cover is within a step or two.",
+        "choices": [
+          {
+            "id": "drop-now",
+            "label": "Drop right where I am, cover my head and neck with my arms, and crawl to cover if it is one or two steps away.",
+            "outcome": "You are low and protected. It is not perfect, but it is so much safer than where you were a moment ago.",
+            "why": "It is never too late to switch to Drop, Cover, and Hold On. Protect your head and neck wherever you are.",
+            "quality": "steady",
+            "mood": "grounded",
+            "next": "eq-during"
+          },
+          {
+            "id": "keep-moving",
+            "label": "Keep going for the door. I am almost there.",
+            "outcome": "You make it, but the ground keeps moving and glass from the window next to the door sprays the entryway.",
+            "why": "Doors and entries are where glass and falling objects collect. Stay away from windows during shaking.",
+            "quality": "steeper",
+            "mood": "tense",
+            "next": "eq-during"
+          }
+        ]
+      },
+      {
+        "id": "eq-during",
+        "cares": "C",
+        "scene": "The shaking keeps going. A dish rattles off the counter and your heart is pounding.",
+        "prompt": "How do you ride out the rest of the shaking?",
+        "steadier": "Stay in cover, keep holding on, and breathe until the shaking has fully stopped.",
+        "choices": [
+          {
+            "id": "hold-and-breathe",
+            "label": "Hold on, breathe slowly, and stay covered until the shaking has fully stopped.",
+            "outcome": "You count your breath out loud: in for four, out for six. The shaking stops. The room is quiet except for the fridge humming.",
+            "why": "Staying put until it is fully over protects you from the second jolt and from moving into a hazard.",
+            "quality": "steady",
+            "mood": "calm",
+            "next": "eq-after"
+          },
+          {
+            "id": "peek-out",
+            "label": "Crawl out to grab my laptop and phone before they fall.",
+            "outcome": "You get the laptop, but you are now exposed while a shelf of books slides toward the edge.",
+            "why": "Belongings can be replaced. Your head and neck cannot.",
+            "quality": "steeper",
+            "mood": "tense",
+            "next": "eq-after"
+          },
+          {
+            "id": "call-out",
+            "label": "Stay covered and call out to the people in the house so they know where I am.",
+            "outcome": "You hear voices from two rooms away. Everyone is under something sturdy. Hearing each other helps everyone stay steady.",
+            "why": "Staying covered while checking in by voice keeps you protected and connected.",
+            "quality": "steady",
+            "mood": "confident",
+            "next": "eq-after"
+          }
+        ]
+      },
+      {
+        "id": "eq-after",
+        "cares": "A",
+        "scene": "It is quiet. Dust drifts in the light. Your legs are a little shaky.",
+        "prompt": "The shaking has stopped. What is your first move?",
+        "steadier": "Put on sturdy shoes, check yourself and others for injuries, look for hazards like gas smells, and expect aftershocks.",
+        "choices": [
+          {
+            "id": "check-and-shoes",
+            "label": "Put on sturdy shoes, check everyone for injuries, and look for hazards. If it smells like gas, I leave and do not use a flame or switch.",
+            "outcome": "Shoes on, you check everyone and look for glass and gas smells. You are ready to drop again if an aftershock hits.",
+            "why": "Broken glass is everywhere after shaking. Aftershocks are common, so stay ready to Drop, Cover, and Hold On.",
+            "quality": "steady",
+            "mood": "confident",
+            "next": "eq-decide"
+          },
+          {
+            "id": "candle",
+            "label": "It is dim. I light a candle and flip the light switches to see the damage.",
+            "outcome": "A gas line could be damaged. Open flames and sparks are exactly the wrong thing to introduce.",
+            "why": "Use a flashlight, not a flame. Avoid switches and matches if you might smell gas.",
+            "quality": "steeper",
+            "mood": "tense",
+            "next": "eq-decide"
+          },
+          {
+            "id": "film",
+            "label": "Walk to the window and film the street for my family.",
+            "outcome": "You get footage, but you also walked barefoot past broken glass and stood near a cracked window that may not hold through an aftershock.",
+            "why": "Footage can wait. Shoes, injuries and hazards come first.",
+            "quality": "workable",
+            "mood": "curious",
+            "next": "eq-decide"
+          }
+        ]
+      },
+      {
+        "id": "eq-decide",
+        "cares": "S",
+        "scene": "You live a few blocks from the coast. The shaking was long and strong, more than a minute.",
+        "prompt": "What is your next move?",
+        "note": "Inland? Swap \"high ground\" for \"your outdoor meeting point, away from damaged buildings and power lines.\"",
+        "steadier": "If shaking is long or strong near the coast, move to high ground on foot right away. Do not wait for an official alert.",
+        "choices": [
+          {
+            "id": "high-ground",
+            "label": "Grab the go-bag and head inland and uphill on foot, right now.",
+            "outcome": "You walk briskly with your household. The route is familiar because you practiced it. By the time the first alert goes out, you are already above the risk zone.",
+            "why": "Near the coast, long or strong shaking is the warning. Move right away rather than waiting for a siren.",
+            "quality": "steady",
+            "mood": "grounded"
+          },
+          {
+            "id": "wait-alert",
+            "label": "Wait inside until an official alert tells me to go.",
+            "outcome": "Phones are jammed and power is out. Minutes pass before you hear anything, and minutes matter.",
+            "why": "Alerts can be delayed or fail. The shaking itself is the signal.",
+            "quality": "workable",
+            "mood": "tense"
+          },
+          {
+            "id": "beach-look",
+            "label": "Head to the beach to see if the water is acting strange.",
+            "outcome": "You are now heading toward the exact place you are trying to get away from.",
+            "why": "Never go toward the water to look. Move away from the coast.",
+            "quality": "steeper",
+            "mood": "tense"
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Drop, Cover, and Hold On: get low, protect your head and neck, and hold on until the shaking stops.",
+      "Stay away from windows and glass, and do not run outside while the ground is moving.",
+      "Doorways are not safer than a sturdy table in modern buildings.",
+      "After shaking: shoes on, check for injuries and hazards, and expect aftershocks.",
+      "Near the coast, long or strong shaking means move to high ground right away."
+    ]
+  },
+  {
+    "id": "building-fire",
+    "title": "Building Fire",
+    "icon": "fire",
+    "kind": "safety",
+    "cares": ["C", "A", "R", "S"],
+    "blurb": "An alarm at 2 a.m. and a smoky hallway. Practice staying low, checking doors, and getting out.",
+    "minutes": 4,
+    "practiceNotice": false,
+    "intro": "You are staying in a seventh-floor apartment. It is the middle of the night. The smoke alarm is not a drill this time, so let's rehearse it carefully.",
+    "start": "fire-alarm",
+    "source": "Based on NFPA and U.S. Fire Administration guidance: crawl low, check doors, use stairs, meet outside.",
+    "steps": [
+      {
+        "id": "fire-alarm",
+        "cares": "C",
+        "scene": "A piercing alarm pulls you out of sleep. There is a faint smell of smoke from under the bedroom door.",
+        "prompt": "What is your first move?",
+        "note": "Smoke rises. The cleanest air in a smoky room is near the floor.",
+        "steadier": "Roll out of bed and get low, then feel the door with the back of your hand before you open it.",
+        "choices": [
+          {
+            "id": "low-and-feel",
+            "label": "Roll out of bed, stay low, and check the door with the back of my hand.",
+            "outcome": "The door is cool. (If it had been hot, you would keep it closed, seal the gaps with towels, call 911 and signal from the window.) You are ready to open it slowly.",
+            "why": "Hot doors can mean fire on the other side. Feeling first gives you information before you commit.",
+            "quality": "steady",
+            "mood": "grounded",
+            "next": "fire-hall"
+          },
+          {
+            "id": "grab-things",
+            "label": "Grab my phone, wallet and keys first.",
+            "outcome": "Those few seconds cost you clear air. The room is hazier by the time you reach the door.",
+            "why": "Seconds are the most valuable thing you have. Belongings can wait.",
+            "quality": "workable",
+            "mood": "tense",
+            "next": "fire-smoke"
+          },
+          {
+            "id": "open-door",
+            "label": "Yank the door open to see what is going on.",
+            "outcome": "A wave of smoke rolls in and the hallway is a lot hazier than you expected.",
+            "why": "Opening blindly can pull in heat and smoke. Always check the door first.",
+            "quality": "steeper",
+            "mood": "tense",
+            "next": "fire-smoke"
+          }
+        ]
+      },
+      {
+        "id": "fire-smoke",
+        "cares": "C",
+        "scene": "Smoke is thickening at head height. Your eyes sting and your first instinct is to bolt.",
+        "prompt": "How do you recover?",
+        "steadier": "Close the door behind you, get low under the smoke, and move with the back of your hand on the wall.",
+        "choices": [
+          {
+            "id": "close-and-low",
+            "label": "Close the door, drop low, and crawl under the smoke toward the exit.",
+            "outcome": "The air down low is noticeably clearer. You can see the exit sign glowing at the end of the hall.",
+            "why": "Closing doors slows smoke and fire, and low air is cooler and cleaner.",
+            "quality": "steady",
+            "mood": "calm",
+            "next": "fire-hall"
+          },
+          {
+            "id": "stand-and-run",
+            "label": "Stay upright and run through the haze.",
+            "outcome": "You cough hard and lose sight of the exit sign. Speed does not help when you cannot breathe.",
+            "why": "Smoke is the main danger in a fire, far more than flames. Stay low beneath it.",
+            "quality": "steeper",
+            "mood": "tense",
+            "next": "fire-hall"
+          }
+        ]
+      },
+      {
+        "id": "fire-hall",
+        "cares": "R",
+        "scene": "The hallway has thin smoke. The lit exit sign is ahead. The elevator is right beside you and dings open.",
+        "prompt": "How do you leave the building?",
+        "steadier": "Use the stairs, stay low where there is smoke, and never use the elevator in a fire.",
+        "choices": [
+          {
+            "id": "stairs",
+            "label": "Skip the elevator and head for the stairs, staying low.",
+            "outcome": "The stairwell is cooler and clearer than the hall. Other neighbors are moving down in a calm line.",
+            "why": "Elevators can stop between floors or open onto fire. Stairs are safer.",
+            "quality": "steady",
+            "mood": "confident",
+            "next": "fire-outside"
+          },
+          {
+            "id": "elevator",
+            "label": "Take the elevator. It is faster.",
+            "outcome": "The doors close and the elevator hesitates. Trapped in a metal box during a fire is the scenario everyone wants to avoid.",
+            "why": "Never use elevators during a fire.",
+            "quality": "steeper",
+            "mood": "tense",
+            "next": "fire-outside"
+          },
+          {
+            "id": "go-back",
+            "label": "Go back for my bag, my laptop and my shoes.",
+            "outcome": "You lose valuable time and air going back. Whatever you wanted, it is not worth this.",
+            "why": "Get out, stay out. Do not go back for anything.",
+            "quality": "steeper",
+            "mood": "tense",
+            "next": "fire-outside"
+          }
+        ]
+      },
+      {
+        "id": "fire-outside",
+        "cares": "S",
+        "scene": "Cold air. You are outside on the sidewalk. Sirens are far off, and your neighbors are gathering in the parking lot.",
+        "prompt": "You are out. What now?",
+        "steadier": "Go to your outside meeting point, call 911 from outside, and stay out.",
+        "choices": [
+          {
+            "id": "meeting-point",
+            "label": "Go to our outside meeting point, call 911 from out here, and stay out.",
+            "outcome": "You do a head count with your neighbors and give the dispatcher your address and floor. Firefighters know who is accounted for.",
+            "why": "A set meeting point lets responders know who is out and who might still be inside.",
+            "quality": "steady",
+            "mood": "grounded"
+          },
+          {
+            "id": "reenter",
+            "label": "Go back in. Someone might still need help and I left my keys.",
+            "outcome": "You are pulled back by a neighbor before you reach the door. Going back in puts you in the exact danger you just left.",
+            "why": "Leave rescues to firefighters. Tell them who is missing and where.",
+            "quality": "steeper",
+            "mood": "tense"
+          },
+          {
+            "id": "wander",
+            "label": "Walk home and assume someone else called 911.",
+            "outcome": "No one knows whether you made it out. Each person assumes another did the calling.",
+            "why": "Call 911 yourself and stay at the meeting point so people know you are safe.",
+            "quality": "workable",
+            "mood": "curious"
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Get low under smoke and check doors with the back of your hand before opening them.",
+      "If a door is hot, keep it closed, seal the gaps, call 911 and signal from the window.",
+      "Never use the elevator in a fire. Use the stairs.",
+      "Get out, stay out, and meet at your outside meeting point. Call 911 from outside.",
+      "Practice your exit plan twice a year so your body already knows the route."
+    ]
+  },
+  {
+    "id": "panic-moment",
+    "title": "Sudden Panic Moment",
+    "icon": "panic",
+    "kind": "regulation",
+    "cares": ["C", "A", "E"],
+    "blurb": "Your heart races in the checkout line. Practice grounding, sensory regulation and steady breathing.",
+    "minutes": 4,
+    "practiceNotice": true,
+    "intro": "You are in a grocery checkout line. Nothing dangerous is happening, and yet your body has hit the alarm. This is the Calm step of CARES, practiced on the small stuff.",
+    "start": "panic-wave",
+    "steps": [
+      {
+        "id": "panic-wave",
+        "cares": "C",
+        "scene": "Your heart is thumping. Your chest is tight. Sounds feel far away and the fluorescent lights feel too bright.",
+        "prompt": "A wave of panic arrives. What is your first response?",
+        "note": "Panic waves peak and pass, usually within minutes.",
+        "steadier": "Name it gently: this is a panic wave, it peaks and passes. Then feel your feet on the floor.",
+        "choices": [
+          {
+            "id": "name-it",
+            "label": "Name it: \"This is a panic wave. It peaks and it passes.\" Then feel my feet on the floor.",
+            "outcome": "The thought does not stop the wave, but it stops the fear of the wave. You have something to hold onto.",
+            "why": "Naming a feeling gives your thinking brain a seat at the table again.",
+            "quality": "steady",
+            "mood": "grounded",
+            "next": "panic-ground"
+          },
+          {
+            "id": "fight-it",
+            "label": "Tell myself to stop being ridiculous and push it down.",
+            "outcome": "The harder you push, the louder it gets. Now you are panicking and criticizing yourself at once.",
+            "why": "Fighting a feeling often feeds it. You can be firm with a wave without being cruel to yourself.",
+            "quality": "steeper",
+            "mood": "tense",
+            "next": "panic-soften"
+          },
+          {
+            "id": "bolt",
+            "label": "Abandon the cart and leave immediately.",
+            "outcome": "Outside, the air is cooler and the wave eases a bit. It also taught your body that the grocery store is a place to escape.",
+            "why": "Stepping out can be a fine choice. Doing it on purpose and coming back later is what rebuilds trust with your body.",
+            "quality": "workable",
+            "mood": "curious",
+            "next": "panic-soften"
+          }
+        ]
+      },
+      {
+        "id": "panic-soften",
+        "cares": "C",
+        "scene": "You are pulling in two directions: one part wants to escape, another is angry at you for feeling this.",
+        "prompt": "What is a gentler way back?",
+        "steadier": "Stop arguing with yourself. Plant both feet flat and notice the floor holding you up.",
+        "choices": [
+          {
+            "id": "feet-floor",
+            "label": "Stop arguing. Plant both feet and feel the floor holding me up.",
+            "outcome": "The floor does not care about your thoughts. It just holds. A slow breath finds its way in.",
+            "why": "Physical anchors like feet, hands and weight pull attention out of the spiral and back into the body.",
+            "quality": "steady",
+            "mood": "grounded",
+            "next": "panic-ground"
+          },
+          {
+            "id": "phone-scroll",
+            "label": "Scroll my phone to distract myself.",
+            "outcome": "The distraction helps a little, but the wave is still there under the noise, and the screen adds more light and sound.",
+            "why": "Distraction can work in a pinch. A grounding tool that calms the body usually lasts longer.",
+            "quality": "workable",
+            "mood": "curious",
+            "next": "panic-ground"
+          }
+        ]
+      },
+      {
+        "id": "panic-ground",
+        "cares": "A",
+        "scene": "The wave is still rolling, but you have a little room to move.",
+        "prompt": "Pick a grounding tool.",
+        "steadier": "Try 5-4-3-2-1: five things you see, four you can touch, three you hear, two you smell, one you taste.",
+        "choices": [
+          {
+            "id": "five-four-three",
+            "label": "Try 5-4-3-2-1: five things I see, four I can touch, three I hear, two I smell, one I taste.",
+            "outcome": "Gum rack, red basket, cart handle, your own sleeve. Somewhere around number three, the world rounds back into focus.",
+            "why": "Using the senses brings attention to what is here, right now, and away from the worst-case loop.",
+            "quality": "steady",
+            "mood": "calm",
+            "next": "panic-breath"
+          },
+          {
+            "id": "hold-breath",
+            "label": "Clench my whole body and hold my breath until it passes.",
+            "outcome": "Your chest is even tighter and a little dizzy. Holding still is not the same as being calm.",
+            "why": "Bracing and breath-holding can add to the sensations you are afraid of.",
+            "quality": "steeper",
+            "mood": "tense",
+            "next": "panic-breath"
+          },
+          {
+            "id": "cold-hands",
+            "label": "Hold something cold (a drink or the freezer door) and notice the temperature.",
+            "outcome": "The cold gives your senses a steady, simple task. Your hands are something you can actually do something about.",
+            "why": "Cool temperature on the hands is a quick sensory anchor many people find helpful.",
+            "quality": "steady",
+            "mood": "grounded",
+            "next": "panic-breath"
+          }
+        ]
+      },
+      {
+        "id": "panic-breath",
+        "cares": "C",
+        "scene": "Your breath is shallow and quick. You notice your shoulders are up near your ears.",
+        "prompt": "How do you steady your breathing?",
+        "steadier": "Breathe in through your nose for four, and out slowly for six. Longer out-breaths tend to settle the body.",
+        "choices": [
+          {
+            "id": "four-six",
+            "label": "Breathe in through my nose for four, then out slowly for six. Drop my shoulders.",
+            "outcome": "After four rounds your shoulders have drifted down an inch. You can hear the checkout beeping again.",
+            "why": "A slow breath with a longer exhale is a widely used way to signal safety to the body.",
+            "quality": "steady",
+            "mood": "calm",
+            "next": "panic-after"
+          },
+          {
+            "id": "big-gulps",
+            "label": "Take huge gulping breaths to get more air.",
+            "outcome": "Fast, huge breaths leave you lightheaded and tingly, which feels even more alarming.",
+            "why": "Overbreathing can cause dizziness and tingling. Small, slow and steady is the goal.",
+            "quality": "workable",
+            "mood": "tense",
+            "next": "panic-after"
+          }
+        ]
+      },
+      {
+        "id": "panic-after",
+        "cares": "E",
+        "scene": "The wave has dropped to a gentle swell. You are still in line, a little wrung out.",
+        "prompt": "What do you do as it eases?",
+        "note": "If chest pain feels different from your usual, or you cannot catch your breath, treat it as a medical emergency and call 911.",
+        "steadier": "Sip water, pick one tiny next step, and be kind to yourself. You did a hard thing well.",
+        "choices": [
+          {
+            "id": "small-step",
+            "label": "Sip some water, pick one tiny next step (pay, then sit in the car for a minute), and be kind to myself.",
+            "outcome": "You pay, sit in the car, and give the wave its last minute to go. You notice something: you got through it.",
+            "why": "Small, kind next steps rebuild confidence far better than pushing on at full speed.",
+            "quality": "steady",
+            "mood": "confident"
+          },
+          {
+            "id": "tell-someone",
+            "label": "Text someone I trust: \"Rough moment, I'm okay now. Can we talk later?\"",
+            "outcome": "A heart emoji comes back in seconds. You are not carrying it alone.",
+            "why": "Telling a trusted person turns a hidden, shameful moment into shared, ordinary human experience.",
+            "quality": "steady",
+            "mood": "grounded"
+          },
+          {
+            "id": "full-speed",
+            "label": "Tell myself I am fine and go straight back to my full to-do list.",
+            "outcome": "An hour later you are wiped out and a bit shaky. The wave was real even if you did not have time for it.",
+            "why": "Your body just did something big. A little recovery time now often saves a crash later.",
+            "quality": "workable",
+            "mood": "tense"
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Panic waves rise, peak and pass. You do not have to fight them to get through them.",
+      "Feet on the floor, five senses, and a long exhale are small tools that fit in any pocket.",
+      "Leaving on purpose is a valid choice. Leaving by panic is information to explore, gently.",
+      "If chest pain feels different from usual or you cannot catch your breath, treat it as medical and call 911.",
+      "If panic shows up often, a doctor or licensed therapist can help. This drill is practice, not treatment."
+    ]
+  },
+  {
+    "id": "crowded-room",
+    "title": "Crowded Room",
+    "icon": "crowd",
+    "kind": "social",
+    "cares": ["C", "A", "R", "E"],
+    "blurb": "A loud room full of strangers. Practice managing sensory load, overthinking and gentle pacing.",
+    "minutes": 4,
+    "practiceNotice": true,
+    "intro": "You walk into a friend's housewarming party. The music is loud, there are thirty conversations at once, and you know about three people. This is a practice run, so you get to try things out.",
+    "start": "room-enter",
+    "steps": [
+      {
+        "id": "room-enter",
+        "cares": "A",
+        "scene": "Warm light, loud music, laughter bouncing off hard surfaces. Everyone seems to know everyone.",
+        "prompt": "You are standing just inside the door. What do you do first?",
+        "steadier": "Pause at the edge for a moment. Scan for a quieter corner, a drink, and where the exit is.",
+        "choices": [
+          {
+            "id": "scan-edge",
+            "label": "Pause at the edge for 30 seconds. Find a quieter corner, somewhere to get water, and the exit.",
+            "outcome": "Three things found: a hallway nook, the kitchen, and the back door. Your shoulders drop a notch now that you know the map.",
+            "why": "Knowing your terrain and your exit lowers the sense of being trapped in a loud space.",
+            "quality": "steady",
+            "mood": "grounded",
+            "next": "room-talk"
+          },
+          {
+            "id": "dive-center",
+            "label": "Dive straight into the middle of the room to prove I am fine.",
+            "outcome": "Within two minutes you have nodded at five people and heard none of them. The music hums in your teeth.",
+            "why": "Jumping in at full volume spends your energy fast. It is okay to arrive at your own pace.",
+            "quality": "steeper",
+            "mood": "tense",
+            "next": "room-overload"
+          },
+          {
+            "id": "bathroom-hide",
+            "label": "Head straight to the bathroom and hide for a while.",
+            "outcome": "It is quiet in there and you get a breath. You also notice the longer you wait, the bigger \"walking back out\" feels.",
+            "why": "A reset is a good tool. A short reset with a plan to return usually works better than a long hide.",
+            "quality": "workable",
+            "mood": "curious",
+            "next": "room-talk"
+          }
+        ]
+      },
+      {
+        "id": "room-overload",
+        "cares": "C",
+        "scene": "Three conversations have started around you at once. Everything is too loud, too bright and too fast.",
+        "prompt": "How do you reset?",
+        "steadier": "Step out for two minutes: water, fresh air, a few slow breaths, then decide.",
+        "choices": [
+          {
+            "id": "step-out",
+            "label": "Step out for a two-minute reset: water, fresh air, a few slow breaths.",
+            "outcome": "Outside, the noise drops to a murmur. You go back in with a clearer head, and the party has not gone anywhere.",
+            "why": "Sensory load builds quietly. A short break before you hit the wall is a skill, not a weakness.",
+            "quality": "steady",
+            "mood": "calm",
+            "next": "room-talk"
+          },
+          {
+            "id": "push-through",
+            "label": "Stay and turn it up: talk louder and faster to keep up.",
+            "outcome": "You are in the conversations, but your brain is running on fumes and you have lost the thread of all of them.",
+            "why": "Pushing through can work for a while, but your energy is a budget and you are spending it quickly.",
+            "quality": "workable",
+            "mood": "tense",
+            "next": "room-talk"
+          }
+        ]
+      },
+      {
+        "id": "room-talk",
+        "cares": "R",
+        "scene": "A friendly stranger turns to you with a smile and a drink in hand.",
+        "prompt": "\"So, what do you do?\" How do you answer?",
+        "steadier": "Give a one-line answer and hand the conversation back with a simple question.",
+        "choices": [
+          {
+            "id": "line-and-question",
+            "label": "Give a simple one-line answer, then ask them a question back.",
+            "outcome": "\"I do accounting for a small nonprofit. How do you know the host?\" They light up and tell you a story. You mostly get to listen.",
+            "why": "A short answer plus a question takes the pressure off you and gives the conversation somewhere to go.",
+            "quality": "steady",
+            "mood": "confident",
+            "possibilities": [
+              "They may be relieved that someone else asked a question.",
+              "They may just love telling the story of how they met the host.",
+              "They may be as unsure as you, and glad for an easy opening."
+            ],
+            "next": "room-thoughts"
+          },
+          {
+            "id": "rehearse",
+            "label": "Go quiet and silently rehearse the perfect answer.",
+            "outcome": "By the time your answer is polished, the moment has moved on. They smile, turn politely, and start talking to someone else.",
+            "why": "Overthinking often costs more than a slightly imperfect reply would have.",
+            "quality": "workable",
+            "mood": "tense",
+            "possibilities": [
+              "They may have thought you were thinking, not ignoring them.",
+              "They may have wanted to make space for someone else to join.",
+              "They may not have noticed at all, since they were also scanning the room."
+            ],
+            "next": "room-thoughts"
+          },
+          {
+            "id": "escape-water",
+            "label": "Say \"Going to grab some water!\" and slip away.",
+            "outcome": "Getting water is a perfectly good reason to take a breath. It works best if you smile and say you will be back.",
+            "why": "A small, warm exit keeps the door open without draining you.",
+            "quality": "workable",
+            "mood": "curious",
+            "possibilities": [
+              "They may not think twice about it. Many people do this.",
+              "They may be happy to find you again later."
+            ],
+            "next": "room-thoughts"
+          }
+        ]
+      },
+      {
+        "id": "room-thoughts",
+        "cares": "A",
+        "scene": "Later, someone you were chatting with glances at their phone mid-sentence. Your inner narrator immediately starts writing a review.",
+        "prompt": "What do you do with the story in your head?",
+        "steadier": "List a few other explanations before you settle on one, and ask a curious question if you want more information.",
+        "choices": [
+          {
+            "id": "other-explanations",
+            "label": "Remind myself there are other explanations, and stay curious.",
+            "outcome": "Maybe they are expecting a message. Maybe they are tired. Maybe the room is loud for them, too. You lean in and ask a light question.",
+            "why": "We cannot read minds. Listing a few possible reasons loosens the grip of the first, harshest one.",
+            "quality": "steady",
+            "mood": "grounded",
+            "possibilities": [
+              "They may be waiting for a message from a babysitter or a ride.",
+              "They may be tired or overstimulated too.",
+              "They may have glanced at the time out of habit, and it meant nothing about you."
+            ],
+            "next": "room-exit"
+          },
+          {
+            "id": "it-is-me",
+            "label": "Decide it is about me: I am boring and they want to leave.",
+            "outcome": "Your energy drops and your replies get shorter. The story has started steering how you act.",
+            "why": "The first story is rarely the only one. Taking it as fact can change how you show up.",
+            "quality": "steeper",
+            "mood": "tense",
+            "possibilities": [
+              "They may be distracted by something totally unrelated.",
+              "They may have picked up on your tension and want to help.",
+              "They may not have noticed anything at all."
+            ],
+            "next": "room-exit"
+          },
+          {
+            "id": "curious-question",
+            "label": "Ask them a quick, easy question about what is interesting to them.",
+            "outcome": "Their attention comes back. It turns out they were checking on their dog at home.",
+            "why": "A curious question gives you real information instead of a guess.",
+            "quality": "steady",
+            "mood": "confident",
+            "possibilities": [
+              "They may be glad to be asked.",
+              "They may have been looking for a way back into the conversation."
+            ],
+            "next": "room-exit"
+          }
+        ]
+      },
+      {
+        "id": "room-exit",
+        "cares": "E",
+        "scene": "You have been here about forty minutes. Your social battery is at maybe thirty percent.",
+        "prompt": "How do you end the night?",
+        "steadier": "Say a warm goodbye to the host and leave on your own plan while you still have some energy left.",
+        "choices": [
+          {
+            "id": "warm-goodbye",
+            "label": "Find the host, say a warm thank you, and leave while I still have a little energy.",
+            "outcome": "The host gives you a big hug and says, \"So glad you came.\" You leave with some energy to spare, not running on empty.",
+            "why": "Leaving on purpose, with a plan, turns an exit into a win instead of an escape.",
+            "quality": "steady",
+            "mood": "confident"
+          },
+          {
+            "id": "stay-empty",
+            "label": "Stay until I am completely drained, in case leaving looks rude.",
+            "outcome": "You are there at midnight feeling flat and foggy. The next day you are still recovering.",
+            "why": "Most hosts would prefer a happy guest for an hour to an exhausted one for five.",
+            "quality": "workable",
+            "mood": "tense"
+          },
+          {
+            "id": "ghost",
+            "label": "Slip out the back without telling anyone.",
+            "outcome": "You get your peace, though the host wonders where you went. A quick text on the way home fixes that.",
+            "why": "A quiet exit is valid. A short message afterward keeps the friendship warm.",
+            "quality": "workable",
+            "mood": "grounded"
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Arrive at your own pace: scan for a quiet corner, water, and an exit.",
+      "A two-minute reset before you hit the wall is a skill, not a failure.",
+      "A short answer plus a question takes the pressure off you.",
+      "When your head writes a story about what others think, make a list of other explanations.",
+      "Leave on purpose, with a warm goodbye, while you still have energy."
+    ]
+  }
+]
